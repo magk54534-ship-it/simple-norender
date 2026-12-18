@@ -1,0 +1,237 @@
+package com.simplenorender;
+import net.fabricmc.loader.api.FabricLoader;
+import java.nio.file.*;
+import java.util.regex.*;
+import java.util.*;
+public class SimpleNoRenderConfig {
+    public static boolean show_title = false;
+    public static boolean show_subtitle = false;
+    public static boolean show_actionbar = true;
+    public static boolean show_chat = true;
+    public static boolean show_scoreboard = true;
+    public static boolean show_tabList = true;
+    public static boolean show_bossBar = true;
+    public static boolean show_crosshair = true;
+    public static boolean show_hotbar = true;
+    public static boolean show_health = true;
+    public static boolean show_armor = true;
+    public static boolean show_food = true;
+    public static boolean show_airBubbles = true;
+    public static boolean show_vehicleHealth = true;
+    public static boolean show_effects = true;
+    public static boolean show_selectedItemName = true;
+    public static boolean show_cameraOverlays = true;
+    public static boolean show_sleepOverlay = true;
+    public static boolean show_captions = true;
+    public static boolean show_debug = true;
+    public static boolean show_toasts = true;
+    public static boolean show_savingIndicator = true;
+    public static boolean show_demoOverlay = true;
+    public static boolean show_nowPlaying = true;
+    public static boolean show_fog = true;
+    public static boolean show_netherFog = true;
+    public static boolean show_waterFog = true;
+    public static boolean show_lavaFog = true;
+    public static boolean show_powderSnowFog = true;
+    public static boolean show_blindnessFog = true;
+    public static boolean show_darknessFog = true;
+    public static boolean show_weather = true;
+    public static boolean show_clouds = true;
+    public static boolean show_sky = true;
+    public static boolean show_sunMoonStars = true;
+    public static boolean show_stars = true;
+    public static boolean show_sunriseSunset = true;
+    public static boolean show_nauseaOverlay = true;
+    public static boolean show_portalOverlay = true;
+    public static boolean show_vignette = true;
+    public static boolean show_spyglassOverlay = true;
+    public static boolean show_fireworkRocket = true;
+    public static boolean show_particles = true;
+    public static boolean show_potionParticles = true;
+    public static boolean show_fireworkParticles = true;
+    public static boolean show_explosionParticles = true;
+    public static boolean show_blockParticles = true;
+    public static boolean show_itemParticles = true;
+    public static boolean show_smokeParticles = true;
+    public static boolean show_waterParticles = true;
+    public static boolean show_portalParticles = true;
+    public static boolean show_enchantParticles = true;
+    public static boolean show_heartParticles = true;
+    public static boolean show_noteParticles = true;
+    public static boolean show_totemParticles = true;
+    public static boolean show_soulParticles = true;
+    public static boolean show_ashParticles = true;
+    public static boolean show_glowParticles = true;
+    public static boolean show_trailParticles = true;
+    public static boolean show_dripParticles = true;
+    public static boolean show_flameParticles = true;
+    public static boolean show_snowParticles = true;
+    public static boolean chatFilter = true;
+    public static List<String> blockedWords = new ArrayList<>(List.of(
+        "캐시", "후원", "스토어", "cash", "혜택", "혜텍", "서버 추천", "서버추천", "마인리스트",
+        "상점", "결제", "충전", "쿠폰", "멤버십", "프리미엄", "추천 보상", "투표 보상", "도네이션", "donate", "store"));
+    public static boolean isBlocked(String text) {
+        if (!chatFilter || text == null) return false;
+        String lower = text.toLowerCase(Locale.ROOT);
+        String noSpace = lower.replaceAll("\\s+", "");
+        for (String w : blockedWords) {
+            String word = w.trim().toLowerCase(Locale.ROOT);
+            if (word.isEmpty()) continue;
+            if (lower.contains(word) || noSpace.contains(word.replaceAll("\\s+", ""))) return true;
+        }
+        return false;
+    }
+    private static Path file() { return FabricLoader.getInstance().getConfigDir().resolve("simplenorender.json"); }
+    private static boolean get(String s, String k, boolean def) {
+        Matcher m = Pattern.compile("\"" + k + "\"\\s*:\\s*(true|false)").matcher(s);
+        return m.find() ? Boolean.parseBoolean(m.group(1)) : def;
+    }
+    public static void load() {
+        try { String s = Files.readString(file());
+            show_title = get(s, "title", false);
+            show_subtitle = get(s, "subtitle", false);
+            show_actionbar = get(s, "actionbar", true);
+            show_chat = get(s, "chat", true);
+            show_scoreboard = get(s, "scoreboard", true);
+            show_tabList = get(s, "tabList", true);
+            show_bossBar = get(s, "bossBar", true);
+            show_crosshair = get(s, "crosshair", true);
+            show_hotbar = get(s, "hotbar", true);
+            show_health = get(s, "health", true);
+            show_armor = get(s, "armor", true);
+            show_food = get(s, "food", true);
+            show_airBubbles = get(s, "airBubbles", true);
+            show_vehicleHealth = get(s, "vehicleHealth", true);
+            show_effects = get(s, "effects", true);
+            show_selectedItemName = get(s, "selectedItemName", true);
+            show_cameraOverlays = get(s, "cameraOverlays", true);
+            show_sleepOverlay = get(s, "sleepOverlay", true);
+            show_captions = get(s, "captions", true);
+            show_debug = get(s, "debug", true);
+            show_toasts = get(s, "toasts", true);
+            show_savingIndicator = get(s, "savingIndicator", true);
+            show_demoOverlay = get(s, "demoOverlay", true);
+            show_nowPlaying = get(s, "nowPlaying", true);
+            show_fog = get(s, "fog", true);
+            show_netherFog = get(s, "netherFog", true);
+            show_waterFog = get(s, "waterFog", true);
+            show_lavaFog = get(s, "lavaFog", true);
+            show_powderSnowFog = get(s, "powderSnowFog", true);
+            show_blindnessFog = get(s, "blindnessFog", true);
+            show_darknessFog = get(s, "darknessFog", true);
+            show_weather = get(s, "weather", true);
+            show_clouds = get(s, "clouds", true);
+            show_sky = get(s, "sky", true);
+            show_sunMoonStars = get(s, "sunMoonStars", true);
+            show_stars = get(s, "stars", true);
+            show_sunriseSunset = get(s, "sunriseSunset", true);
+            show_nauseaOverlay = get(s, "nauseaOverlay", true);
+            show_portalOverlay = get(s, "portalOverlay", true);
+            show_vignette = get(s, "vignette", true);
+            show_spyglassOverlay = get(s, "spyglassOverlay", true);
+            show_fireworkRocket = get(s, "fireworkRocket", true);
+            show_particles = get(s, "particles", true);
+            show_potionParticles = get(s, "potionParticles", true);
+            show_fireworkParticles = get(s, "fireworkParticles", true);
+            show_explosionParticles = get(s, "explosionParticles", true);
+            show_blockParticles = get(s, "blockParticles", true);
+            show_itemParticles = get(s, "itemParticles", true);
+            show_smokeParticles = get(s, "smokeParticles", true);
+            show_waterParticles = get(s, "waterParticles", true);
+            show_portalParticles = get(s, "portalParticles", true);
+            show_enchantParticles = get(s, "enchantParticles", true);
+            show_heartParticles = get(s, "heartParticles", true);
+            show_noteParticles = get(s, "noteParticles", true);
+            show_totemParticles = get(s, "totemParticles", true);
+            show_soulParticles = get(s, "soulParticles", true);
+            show_ashParticles = get(s, "ashParticles", true);
+            show_glowParticles = get(s, "glowParticles", true);
+            show_trailParticles = get(s, "trailParticles", true);
+            show_dripParticles = get(s, "dripParticles", true);
+            show_flameParticles = get(s, "flameParticles", true);
+            show_snowParticles = get(s, "snowParticles", true);
+            chatFilter = get(s, "chatFilter", true);
+            Matcher wm = Pattern.compile("\"blockedWords\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL).matcher(s);
+            if (wm.find()) {
+                List<String> words = new ArrayList<>();
+                Matcher qm = Pattern.compile("\"([^\"]*)\"").matcher(wm.group(1));
+                while (qm.find()) words.add(qm.group(1));
+                if (!words.isEmpty()) blockedWords = words;
+            }
+        } catch (Exception ignored) { save(); }
+    }
+    public static void save() {
+        StringBuilder b = new StringBuilder("{\n");
+        b.append("  \"title\": ").append(show_title).append(",\n");
+        b.append("  \"subtitle\": ").append(show_subtitle).append(",\n");
+        b.append("  \"actionbar\": ").append(show_actionbar).append(",\n");
+        b.append("  \"chat\": ").append(show_chat).append(",\n");
+        b.append("  \"scoreboard\": ").append(show_scoreboard).append(",\n");
+        b.append("  \"tabList\": ").append(show_tabList).append(",\n");
+        b.append("  \"bossBar\": ").append(show_bossBar).append(",\n");
+        b.append("  \"crosshair\": ").append(show_crosshair).append(",\n");
+        b.append("  \"hotbar\": ").append(show_hotbar).append(",\n");
+        b.append("  \"health\": ").append(show_health).append(",\n");
+        b.append("  \"armor\": ").append(show_armor).append(",\n");
+        b.append("  \"food\": ").append(show_food).append(",\n");
+        b.append("  \"airBubbles\": ").append(show_airBubbles).append(",\n");
+        b.append("  \"vehicleHealth\": ").append(show_vehicleHealth).append(",\n");
+        b.append("  \"effects\": ").append(show_effects).append(",\n");
+        b.append("  \"selectedItemName\": ").append(show_selectedItemName).append(",\n");
+        b.append("  \"cameraOverlays\": ").append(show_cameraOverlays).append(",\n");
+        b.append("  \"sleepOverlay\": ").append(show_sleepOverlay).append(",\n");
+        b.append("  \"captions\": ").append(show_captions).append(",\n");
+        b.append("  \"debug\": ").append(show_debug).append(",\n");
+        b.append("  \"toasts\": ").append(show_toasts).append(",\n");
+        b.append("  \"savingIndicator\": ").append(show_savingIndicator).append(",\n");
+        b.append("  \"demoOverlay\": ").append(show_demoOverlay).append(",\n");
+        b.append("  \"nowPlaying\": ").append(show_nowPlaying).append(",\n");
+        b.append("  \"fog\": ").append(show_fog).append(",\n");
+        b.append("  \"netherFog\": ").append(show_netherFog).append(",\n");
+        b.append("  \"waterFog\": ").append(show_waterFog).append(",\n");
+        b.append("  \"lavaFog\": ").append(show_lavaFog).append(",\n");
+        b.append("  \"powderSnowFog\": ").append(show_powderSnowFog).append(",\n");
+        b.append("  \"blindnessFog\": ").append(show_blindnessFog).append(",\n");
+        b.append("  \"darknessFog\": ").append(show_darknessFog).append(",\n");
+        b.append("  \"weather\": ").append(show_weather).append(",\n");
+        b.append("  \"clouds\": ").append(show_clouds).append(",\n");
+        b.append("  \"sky\": ").append(show_sky).append(",\n");
+        b.append("  \"sunMoonStars\": ").append(show_sunMoonStars).append(",\n");
+        b.append("  \"stars\": ").append(show_stars).append(",\n");
+        b.append("  \"sunriseSunset\": ").append(show_sunriseSunset).append(",\n");
+        b.append("  \"nauseaOverlay\": ").append(show_nauseaOverlay).append(",\n");
+        b.append("  \"portalOverlay\": ").append(show_portalOverlay).append(",\n");
+        b.append("  \"vignette\": ").append(show_vignette).append(",\n");
+        b.append("  \"spyglassOverlay\": ").append(show_spyglassOverlay).append(",\n");
+        b.append("  \"fireworkRocket\": ").append(show_fireworkRocket).append(",\n");
+        b.append("  \"particles\": ").append(show_particles).append(",\n");
+        b.append("  \"potionParticles\": ").append(show_potionParticles).append(",\n");
+        b.append("  \"fireworkParticles\": ").append(show_fireworkParticles).append(",\n");
+        b.append("  \"explosionParticles\": ").append(show_explosionParticles).append(",\n");
+        b.append("  \"blockParticles\": ").append(show_blockParticles).append(",\n");
+        b.append("  \"itemParticles\": ").append(show_itemParticles).append(",\n");
+        b.append("  \"smokeParticles\": ").append(show_smokeParticles).append(",\n");
+        b.append("  \"waterParticles\": ").append(show_waterParticles).append(",\n");
+        b.append("  \"portalParticles\": ").append(show_portalParticles).append(",\n");
+        b.append("  \"enchantParticles\": ").append(show_enchantParticles).append(",\n");
+        b.append("  \"heartParticles\": ").append(show_heartParticles).append(",\n");
+        b.append("  \"noteParticles\": ").append(show_noteParticles).append(",\n");
+        b.append("  \"totemParticles\": ").append(show_totemParticles).append(",\n");
+        b.append("  \"soulParticles\": ").append(show_soulParticles).append(",\n");
+        b.append("  \"ashParticles\": ").append(show_ashParticles).append(",\n");
+        b.append("  \"glowParticles\": ").append(show_glowParticles).append(",\n");
+        b.append("  \"trailParticles\": ").append(show_trailParticles).append(",\n");
+        b.append("  \"dripParticles\": ").append(show_dripParticles).append(",\n");
+        b.append("  \"flameParticles\": ").append(show_flameParticles).append(",\n");
+        b.append("  \"snowParticles\": ").append(show_snowParticles).append("\n");
+        b.append(",\n  \"chatFilter\": ").append(chatFilter).append(",\n  \"blockedWords\": [");
+        for (int i = 0; i < blockedWords.size(); i++) {
+            if (i > 0) b.append(", ");
+            b.append("\"").append(blockedWords.get(i).replace("\"", "")).append("\"");
+        }
+        b.append("]\n");
+        b.append("}\n");
+        try { Files.createDirectories(file().getParent()); Files.writeString(file(), b.toString()); }
+        catch (Exception ignored) {}
+    }
+}

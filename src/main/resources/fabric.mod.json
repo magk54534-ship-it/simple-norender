@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "simplenorender",
+  "version": "2.0.0+26.3",
+  "name": "Simple NoRender",
+  "description": "Simple NoRender: toggle every HUD graphic on/off in Mod Menu. /title blocked by default.",
+  "authors": [
+    "?"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.simplenorender.SimpleNoRenderClient"
+    ],
+    "modmenu": [
+      "com.simplenorender.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "simplenorender.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "cloth-config": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  }
+}
